@@ -35,4 +35,10 @@ if __name__ == "__main__":
     # threaded=True keeps the dev server responsive while a longer callback
     # (e.g. SARIMA order search) runs, so the browser's other requests don't
     # fail with "the server did not respond".
-    app.run(debug=True, port=8050, threaded=True)
+    #
+    # use_reloader=False is essential here: callbacks write downloaded CSVs into
+    # the project's data/ folder, and Werkzeug's auto-reloader (enabled by
+    # debug=True) watches that tree. Without this flag, every download restarts
+    # the server mid-request and drops all in-flight/queued callbacks, producing
+    # bursts of "Callback failed: the server did not respond".
+    app.run(debug=True, port=8050, threaded=True, use_reloader=False)
