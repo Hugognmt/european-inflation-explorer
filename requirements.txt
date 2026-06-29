@@ -1,0 +1,21 @@
+# --- core ---
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
+scikit-learn>=1.3
+statsmodels>=0.14
+plotly>=5.20
+
+# --- Dash front-end ---
+dash>=2.16
+dash-bootstrap-components>=1.6
+
+# --- optional: live Bloomberg market data (Inflation Swaps tab) ---
+# Needs a Bloomberg terminal / B-PIPE session. Not installed by default; the app
+# falls back to the editable sample curve when absent.
+#   pip install xbbg blpapi
+# (blpapi ships from Bloomberg's package index: --index-url https://blpapi.bloomberg.com/repository/releases/python/simple/)
+
+# NOTE: the Streamlit front-end (streamlit_app/) has been retired. Its files are
+# kept for reference but are no longer maintained or installed. To run it again,
+# `pip install streamlit` and `streamlit run streamlit_app/app.py`.
